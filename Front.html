@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filmflickser - Book Movie Tickets Online</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --primary: #7e3ff2;
+            --secondary: #ff5722;
+            --dark: #121212;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+        }
+
+        body {
+            padding-top: 56px;
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f0f0f0;
+        }
+
+        /* Navbar Styles */
+        .navbar {
+            background-color: var(--dark);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .navbar-brand span {
+            color: var(--primary);
+        }
+
+        .nav-link {
+            font-weight: 500;
+            position: relative;
+            margin: 0 5px;
+        }
+
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            bottom: 0;
+            left: 0;
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover:after {
+            width: 100%;
+        }
+
+        /* Hero Slider Styles */
+        .carousel-item {
+            height: 600px;
+        }
+
+        .carousel-item img {
+            object-fit: cover;
+            height: 100%;
+            filter: brightness(0.7);
+        }
+
+        .carousel-caption {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Movie Card Styles */
+        .movie-card {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .movie-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .movie-poster {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .movie-card img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .movie-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .movie-info {
+            padding: 20px;
+        }
+
+        .rating {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--primary);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .genre-badge {
+            background: var(--secondary);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-right: 5px;
+        }
+
+        /* Category Card Styles */
+        .category-card {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .category-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            filter: brightness(0.7);
+        }
+
+        .category-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            color: white;
+            text-align: center;
+        }
+
+        /* Section Title Styles */
+        .section-title {
+            position: relative;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            font-weight: bold;
+            color: var(--dark);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary);
+            border-radius: 2px;
+        }
+
+        /* Button Styles */
+        .btn-primary {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            padding: 8px 20px;
+            border-radius: 5px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: #6a30d1;
+            border-color: #6a30d1;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(126, 63, 242, 0.4);
+        }
+
+        .btn-outline-primary {
+            color: var(--primary);
+            border-color: var(--primary);
+            padding: 8px 20px;
+            border-radius: 5px;
+            font-weight: 500;
+        }
+
+        .btn-outline-primary:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Features Section */
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        /* Seat Selection */
+        .seat-container {
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+            background: #F0F0F0;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .screen {
+            height: 20px;
+            background: var(--gray);
+            border-radius: 50% / 10%;
+            color: white;
+            text-align: center;
+            font-size: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .row-label {
+            width: 30px;
+            text-align: center;
+            color: var(--gray);
+            font-weight: bold;
+        }
+
+        .seat {
+            width: 25px;
+            height: 25px;
+            margin: 3px;
+            border-radius: 5px;
+            background: #d3d3d3;
+            cursor: pointer;
+            display: inline-block;
+            position: relative;
+            text-align: center;
+            font-size: 10px;
+            color: #999;
+            transition: all 0.2s;
+        }
+
+        .seat.selected {
+            background: var(--primary);
+            color: white;
+        }
+
+        .seat.occupied {
+            background: var(--gray);
+            cursor: not-allowed;
+        }
+
+        .seat:not(.occupied):hover {
+            background: #6a30d1;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .seat-legend {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .seat-legend .seat {
+            cursor: default;
+            margin: 0 5px;
+        }
+
+        .legend-label {
+            margin: 0 15px 0 5px;
+            font-size: 14px;
+        }
+
+        /* Booking Form */
+        .booking-form {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-floating > label {
+            color: var(--gray);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 40px 0 20px;
+        }
+
+        footer a {
+            color: #CCC;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        footer a:hover {
+            color: var(--primary);
+        }
+
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            line-height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            text-align: center;
+            margin-right: 10px;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .footer-logo span {
+            color: var(--primary);
+        }
+
+        /* Modal Styles */
+        .ticket-modal .modal-header {
+            background: var(--primary);
+            color: white;
+        }
+
+        .ticket-info {
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        /* Payment Options */
+        .payment-option {
+            display: block;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .payment-option:hover,
+        .payment-option.selected {
+            border-color: var(--primary);
+            background: rgba(126, 63, 242, 0.05);
+        }
+
+        /* Coming Soon */
+        .coming-soon {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: var(--secondary);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .animated {
+            animation: fadeIn 1s ease-in-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">Film<span>Flickser</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#now-showing">Now Showing</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#coming-soon">Coming Soon</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                    <li class="nav-item ms-2">
+                        <a class="btn btn-primary" href="#" data-bs-toggle="modal" data-bs-target="#loginModal">
+                            <i class="fas fa-user me-1"></i> Login
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Slider -->
+    <div id="heroSlider" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#heroSlider" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#heroSlider" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#heroSlider" data-bs-slide-to="2"></button>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="https://w3layouts.com/wp-content/uploads/2015/12/movies_store-future.jpg" class="d-block w-100" alt="Latest Movies">
+                <div class="carousel-caption">
+                    <h1 class="display-4 fw-bold">Book Movie Tickets Online</h1>
+                    <p class="lead">Experience the thrill of cinema with just a few clicks</p>
+                    <a href="#now-showing" class="btn btn-primary btn-lg">Book Now</a>
+                    <a href="#coming-soon" class="btn btn-outline-light btn-lg ms-2">Coming Soon</a>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="https://cdn.dribbble.com/users/1162450/screenshots/6248650/movie_bazar_dribble_rebounce__2x_4x.png?resize=840x630&vertical=center" class="d-block w-100" alt="Premium Experience">
+                <div class="carousel-caption">
+                    <h1 class="display-4 fw-bold">Premium Cinema Experience</h1>
+                    <p class="lead">Immersive sound, crystal clear visuals, ultimate comfort</p>
+                    <a href="#features" class="btn btn-primary btn-lg">Learn More</a>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="https://cdn.dribbble.com/users/3620594/screenshots/7282315/media/cb76931f883b99d3d474393efec79883.png?resize=800x600&vertical=center" class="d-block w-100" alt="Special Offers">
+                <div class="carousel-caption">
+                    <h1 class="display-4 fw-bold">Student Special Offers</h1>
+                    <p class="lead">Exclusive discounts and combo deals for students</p>
+                    <a href="#" class="btn btn-primary btn-lg" data-bs-toggle="modal" data-bs-target="#offersModal">View Offers</a>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroSlider" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#heroSlider" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+
+    <!-- Now Showing Section -->
+    <section id="now-showing" class="py-5">
+        <div class="container">
+            <h2 class="section-title text-center mb-5">Now Showing</h2>
+            <div class="row" id="movieGrid">
+                <!-- Movies will be populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="py-5 bg-light">         
+        <div class="container">             
+            <h2 class="section-title text-center mb-5">Browse by Genre</h2>
+            
+            <!-- All Genre Logo added at the top -->
+            
+            <div class="row">                 
+                <div class="col-lg-3 col-md-4 col-sm-6">                     
+                    <div class="category-card" data-category="action">                         
+                        <img src="https://www.shutterstock.com/image-vector/skull-head-logo-design-graphic-600nw-2043162566.jpg" alt="Action">                         
+                        <div class="category-overlay">                             
+                            <h3>Action</h3>                             
+                            <p>24 Movies</p>                         
+                        </div>                     
+                    </div>                 
+                </div>                 
+                <div class="col-lg-3 col-md-4 col-sm-6">                     
+                    <div class="category-card" data-category="comedy">                         
+                        <img src="https://thumbs.dreamstime.com/b/stamp-label-text-comedy-movies-stamp-label-movie-projector-filmstrip-text-comedy-movies-written-inside-121314097.jpg" alt="Comedy">                         
+                        <div class="category-overlay">                             
+                            <h3>Comedy</h3>                             
+                            <p>18 Movies</p>                         
+                        </div>                     
+                    </div>                 
+                </div>                 
+                <div class="col-lg-3 col-md-4 col-sm-6">                     
+                    <div class="category-card" data-category="drama">                         
+                        <img src="https://i.pinimg.com/originals/67/49/3b/67493b909f32cdf93f72201393a632ef.jpg" alt="Drama">                         
+                        <div class="category-overlay">                             
+                            <h3>Drama</h3>                             
+                            <p>15 Movies</p>                         
+                        </div>                     
+                    </div>                 
+                </div>                 
+                <div class="col-lg-3 col-md-4 col-sm-6">                     
+                    <div class="category-card" data-category="horror">                         
+                        <img src="https://th.bing.com/th/id/OIP.1euezpKDE5GgE3bIDfLZ2AHaEm?w=2250&h=1400&rs=1&pid=ImgDetMain" alt="Horror">                         
+                        <div class="category-overlay">                             
+                            <h3>Horror</h3>                             
+                            <p>12 Movies</p>                         
+                        </div>                     
+                    </div>                 
+                </div>                 
+                <div class="col-lg-3 col-md-4 col-sm-6">                     
+                    <div class="category-card" data-category="scifi">                         
+                        <img src="https://i.pinimg.com/originals/70/e4/29/70e429907dcbfe597347bffc291a9b23.jpg" alt="Sci-Fi">                         
+                        <div class="category-overlay">                             
+                            <h3>Sci-Fi</h3>                             
+                            <p>10 Movies</p>                         
+                        </div>                     
+                    </div>                 
+                </div>                 
+                <div class="col-lg-3 col-md-4 col-sm-6">                     
+                    <div class="category-card" data-category="animation">                         
+                        <img src="https://mir-s3-cdn-cf.behance.net/projects/max_808/caedd378241993.Y3JvcCw4MDgsNjMyLDAsMA.png" alt="Animation">                         
+                        <div class="category-overlay">                             
+                            <h3>Animation</h3>                             
+                            <p>14 Movies</p>                         
+                        </div>                     
+                    </div>                 
+                </div>                 
+                <div class="col-lg-3 col-md-4 col-sm-6">                     
+                    <div class="category-card" data-category="thriller">                         
+                        <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/77fd5ebd-e5b9-45b2-8b78-10159278f6d2/df5pac4-256f4878-5c2c-40a3-8c3c-f14ba8dde0c7.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiJcL2ZcLzc3ZmQ1ZWJkLWU1YjktNDViMi04Yjc4LTEwMTU5Mjc4ZjZkMlwvZGY1cGFjNC0yNTZmNDg3OC01YzJjLTQwYTMtOGMzYy1mMTRiYThkZGUwYzcuanBnIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.VecYK3kqNfqCBZo77gVdN_bPvmRMH6MAlB_YHq9QblU" alt="Thriller">                         
+                        <div class="category-overlay">                             
+                            <h3>Thriller</h3>                             
+                            <p>16 Movies</p>                         
+                        </div>                     
+                    </div>                 
+                </div>                 
+                <div class="col-lg-3 col-md-4 col-sm-6">                     
+                    <div class="category-card" data-category="romance">                         
+                        <img src="https://img.freepik.com/premium-vector/romantic-logo-vector_627535-30.jpg" alt="Romance">                         
+                        <div class="category-overlay">                             
+                            <h3>Romance</h3>                             
+                            <p>11 Movies</p>                         
+                        </div>                     
+                    </div>                 
+                </div>             
+            </div>         
+        </div>
+    </section>
+
+    <!-- Coming Soon Section -->
+    <section id="coming-soon" class="py-5">
+        <div class="container">
+            <h2 class="section-title text-center mb-5">Coming Soon</h2>
+            <div class="row" id="comingSoonGrid">
+                <!-- Coming soon movies will be populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title text-center mb-5">Why Choose Filmflickser
+                ?</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-ticket-alt"></i>
+                        </div>
+                        <h3>Easy Booking</h3>
+                        <p>Book your movie tickets in just a few clicks with our user-friendly interface. Choose your preferred seats, show time, and payment option.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-percent"></i>
+                        </div>
+                        <h3>Student Discounts</h3>
+                        <p>Enjoy special discounts with your student ID. Save big on tickets and combo deals with our exclusive student offers.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-couch"></i>
+                        </div>
+                        <h3>Premium Experience</h3>
+                        <p>Experience movies in ultimate comfort with our premium seating, state-of-the-art sound systems, and crystal-clear projection.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3>Mobile Tickets</h3>
+                        <p>Skip the line with mobile tickets. Get your tickets delivered instantly to your phone after booking.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-popcorn"></i>
+                        </div>
+                        <h3>Food & Beverages</h3>
+                        <p>Pre-order your favorite snacks and beverages while booking your tickets and pick them up without waiting in line.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-gift"></i>
+                        </div>
+                        <h3>Loyalty Rewards</h3>
+                        <p>Earn points every time you book with us and redeem them for free tickets, upgrades, and exclusive offers.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5">
+        <div class="container">
+            <h2 class="section-title text-center mb-5">Contact Us</h2>
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h3>Get in Touch</h3>
+                            <p>Have questions or need assistance? We're here to help!</p>
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-map-marker-alt text-primary me-3" style="font-size: 1.5rem;"></i>
+                                <p class="mb-0">123 Cinema Street, Movie City, 12345</p>
+                            </div>
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-phone text-primary me-3" style="font-size: 1.5rem;"></i>
+                                <p class="mb-0">+1 (123) 456-7890</p>
+                            </div>
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-envelope text-primary me-3" style="font-size: 1.5rem;"></i>
+                                <p class="mb-0">info@Filmflickser.com</p>
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-clock text-primary me-3" style="font-size: 1.5rem;"></i>
+                                <p class="mb-0">Open: 9:00 AM - 11:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <form id="contactForm">
+                                <div class="mb-3">
+                                    <label for="name" class="form-label">Your Name</label>
+                                    <input type="text" class="form-control" id="name" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">Your Email</label>
+                                    <input type="email" class="form-control" id="email" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="subject" class="form-label">Subject</label>
+                                    <input type="text" class="form-control" id="subject" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="message" class="form-label">Your Message</label>
+                                    <textarea class="form-control" id="message" rows="4" required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100">Send Message</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="footer-logo">Cine<span>Tix</span></div>
+                    <p>Your one-stop destination for booking movie tickets online. Experience the magic of cinema with just a few clicks.</p>
+                    <div class="social-links mt-4">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#home">Home</a></li>
+                        <li class="mb-2"><a href="#now-showing">Now Showing</a></li>
+                        <li class="mb-2"><a href="#coming-soon">Coming Soon</a></li>
+                        <li class="mb-2"><a href="#features">Features</a></li>
+                        <li class="mb-2"><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <h5>Genres</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#">Action</a></li>
+                        <li class="mb-2"><a href="#">Comedy</a></li>
+                        <li class="mb-2"><a href="#">Drama</a></li>
+                        <li class="mb-2"><a href="#">Horror</a></li>
+                        <li class="mb-2"><a href="#">Sci-Fi</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-4 mb-4">
+                    <h5>Newsletter</h5>
+                    <p>Subscribe to our newsletter for updates on latest movies and exclusive offers.</p>
+                    <form class="d-flex">
+                        <input type="email" class="form-control me-2" placeholder="Your Email">
+                        <button class="btn btn-primary">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <hr class="mt-4 mb-4" style="border-color: rgba(255,255,255,0.1);">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0">&copy; 2025 Filmflickser. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <p class="mb-0">
+                        <a href="#">Privacy Policy</a> |
+                        <a href="#">Terms of Service</a> |
+                        <a href="#">FAQ</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Movie Details Modal -->
+    <div class="modal fade" id="movieModal" tabindex="-1" aria-labelledby="movieModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="movieModalLabel">Movie Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <img src="/api/placeholder/300/450" class="img-fluid rounded" id="modalMoviePoster" alt="Movie Poster">
+                        </div>
+                        <div class="col-md-8">
+                            <h3 id="modalMovieTitle">Movie Title</h3>
+                            <div class="d-flex mb-3">
+                                <span class="badge bg-primary me-2" id="modalMovieRating">PG-13</span>
+                                <span class="me-3"><i class="far fa-clock me-1"></i> <span id="modalMovieDuration">120 min</span></span>
+                                <span><i class="far fa-calendar-alt me-1"></i> <span id="modalMovieReleaseDate">2025</span></span>
+                            </div>
+                            <div class="mb-3" id="modalMovieGenres">
+                                <span class="genre-badge">Action</span>
+                                <span class="genre-badge">Adventure</span>
+                            </div>
+                            <p id="modalMovieDescription">Movie description will go here. This is a longer text describing the movie plot, characters, and other important information about the film.</p>
+                            <div class="mb-3">
+                                <h5>Director:</h5>
+                                <p id="modalMovieDirector">Director Name</p>
+                            </div>
+                            <div class="mb-3">
+                                <h5>Cast:</h5>
+                                <p id="modalMovieCast">Actor 1, Actor 2, Actor 3</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <h4>Select Showtime</h4>
+                        <div class="d-flex flex-wrap" id="modalShowtimes">
+                            <button class="btn btn-outline-primary m-1">10:00 AM</button>
+                            <button class="btn btn-outline-primary m-1">12:30 PM</button>
+                            <button class="btn btn-outline-primary m-1">3:00 PM</button>
+                            <button class="btn btn-outline-primary m-1">5:30 PM</button>
+                            <button class="btn btn-outline-primary m-1">8:00 PM</button>
+                            <button class="btn btn-outline-primary m-1">10:30 PM</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" id="btnBookTickets">Book Tickets</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Seat Selection Modal -->
+    <div class="modal fade" id="seatSelectionModal" tabindex="-1" aria-labelledby="seatSelectionModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="seatSelectionModalLabel">Select Your Seats</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="seat-container">
+                                <div class="screen">SCREEN</div>
+                                <div class="row mb-2">
+                                    <div class="row-label">A</div>
+                                    <div class="seat" data-seat="A1">A1</div>
+                                    <div class="seat" data-seat="A2">A2</div>
+                                    <div class="seat occupied" data-seat="A3">A3</div>
+                                    <div class="seat occupied" data-seat="A4">A4</div>
+                                    <div class="seat" data-seat="A5">A5</div>
+                                    <div class="seat" data-seat="A6">A6</div>
+                                </div>
+                                <div class="row mb-2">
+                                    <div class="row-label">B</div>
+                                    <div class="seat" data-seat="B1">B1</div>
+                                    <div class="seat" data-seat="B2">B2</div>
+                                    <div class="seat" data-seat="B3">B3</div>
+                                    <div class="seat occupied" data-seat="B4">B4</div>
+                                    <div class="seat occupied" data-seat="B5">B5</div>
+                                    <div class="seat" data-seat="B6">B6</div>
+                                </div>
+                                <div class="row mb-2">
+                                    <div class="row-label">C</div>
+                                    <div class="seat" data-seat="C1">C1</div>
+                                    <div class="seat" data-seat="C2">C2</div>
+                                    <div class="seat" data-seat="C3">C3</div>
+                                    <div class="seat" data-seat="C4">C4</div>
+                                    <div class="seat occupied" data-seat="C5">C5</div>
+                                    <div class="seat" data-seat="C6">C6</div>
+                                </div>
+                                <div class="row mb-2">
+                                    <div class="row-label">D</div>
+                                    <div class="seat occupied" data-seat="D1">D1</div>
+                                    <div class="seat occupied" data-seat="D2">D2</div>
+                                    <div class="seat" data-seat="D3">D3</div>
+                                    <div class="seat" data-seat="D4">D4</div>
+                                    <div class="seat" data-seat="D5">D5</div>
+                                    <div class="seat" data-seat="D6">D6</div>
+                                </div>
+                                <div class="row mb-2">
+                                    <div class="row-label">E</div>
+                                    <div class="seat" data-seat="E1">E1</div>
+                                    <div class="seat" data-seat="E2">E2</div>
+                                    <div class="seat" data-seat="E3">E3</div>
+                                    <div class="seat" data-seat="E4">E4</div>
+                                    <div class="seat" data-seat="E5">E5</div>
+                                    <div class="seat" data-seat="E6">E6</div>
+                                </div>
+                                <div class="seat-legend">
+                                    <div class="seat"></div>
+                                    <span class="legend-label">Available</span>
+                                    <div class="seat selected"></div>
+                                    <span class="legend-label">Selected</span>
+                                    <div class="seat occupied"></div>
+                                    <span class="legend-label">Occupied</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="booking-form">
+                                <h4 class="mb-4">Booking Details</h4>
+                                <div class="mb-3">
+                                    <p><strong>Movie:</strong> <span id="bookingMovieTitle">Movie Title</span></p>
+                                    <p><strong>Date:</strong> <span id="bookingDate">March 24, 2025</span></p>
+                                    <p><strong>Time:</strong> <span id="bookingTime">7:30 PM</span></p>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Selected Seats:</label>
+                                    <div id="selectedSeatsDisplay" class="alert alert-primary">No seats selected</div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Number of Tickets:</label>
+                                    <select class="form-select" id="ticketQuantity">
+                                        <option value="1">1 Ticket</option>
+                                        <option value="2">2 Tickets</option>
+                                        <option value="3">3 Tickets</option>
+                                        <option value="4">4 Tickets</option>
+                                        <option value="5">5 Tickets</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Ticket Type:</label>
+                                    <select class="form-select" id="ticketType">
+                                        <option value="regular">Regular - $12.99</option>
+                                        <option value="student">Student - $9.99</option>
+                                        <option value="child">Child - $7.99</option>
+                                        <option value="senior">Senior - $8.99</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3 form-check">
+                                    <input type="checkbox" class="form-check-input" id="foodOptions">
+                                    <label class="form-check-label" for="foodOptions">Add Food & Beverages</label>
+                                </div>
+                                <div class="text-end">
+                                    <button class="btn btn-primary" id="btnProceedPayment">Proceed to Payment</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="modal fade" id="paymentModal" tabindex="-1" aria-labelledby="paymentModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header ticket-modal">
+                    <h5 class="modal-title" id="paymentModalLabel">Complete Your Payment</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="ticket-info">
+                        <h4 class="mb-3">Order Summary</h4>
+                        <p><strong>Movie:</strong> <span id="summaryMovieTitle">Movie Title</span></p>
+                        <p><strong>Date & Time:</strong> <span id="summaryDateTime">March 24, 2025, 7:30 PM</span></p>
+                        <p><strong>Seats:</strong> <span id="summarySeats">A1, A2</span></p>
+                        <p><strong>Ticket Type:</strong> <span id="summaryTicketType">Regular</span></p>
+                        <hr>
+                        <p><strong>Subtotal:</strong> $<span id="summarySubtotal">25.98</span></p>
+                        <p><strong>Service Fee:</strong> $<span id="summaryFee">2.00</span></p>
+                        <p class="fs-5"><strong>Total:</strong> $<span id="summaryTotal">27.98</span></p>
+                    </div>
+                    <div class="payment-methods">
+                        <h4 class="mb-3">Payment Method</h4>
+                        <div class="payment-option selected">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="paymentMethod" id="creditCard" checked>
+                                <label class="form-check-label" for="creditCard">
+                                    <i class="fab fa-cc-visa me-2"></i>
+                                    <i class="fab fa-cc-mastercard me-2"></i>
+                                    <i class="fab fa-cc-amex me-2"></i>
+                                    Credit/Debit Card
+                                </label>
+                            </div>
+                        </div>
+                        <div class="payment-option">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="paymentMethod" id="paypal">
+                                <label class="form-check-label" for="paypal">
+                                    <i class="fab fa-paypal me-2"></i>
+                                    PayPal
+                                </label>
+                            </div>
+                        </div>
+                        <div class="payment-option">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="paymentMethod" id="googlePay">
+                                <label class="form-check-label" for="googlePay">
+                                    <i class="fab fa-google-pay me-2"></i>
+                                    Google Pay
+                                </label>
+                            </div>
+                        </div>
+                        <div class="payment-option">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="paymentMethod" id="applePay">
+                                <label class="form-check-label" for="applePay">
+                                    <i class="fab fa-apple-pay me-2"></i>
+                                    Apple Pay
+                                </label>
+                            </div>
+                        </div>
+                        <div id="creditCardForm" class="mt-4">
+                            <div class="mb-3">
+                                <label for="cardNumber" class="form-label">Card Number</label>
+                                <input type="text" class="form-control" id="cardNumber" placeholder="1234 5678 9012 3456">
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="expiryDate" class="form-label">Expiry Date</label>
+                                    <input type="text" class="form-control" id="expiryDate" placeholder="MM/YY">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="cvv" class="form-label">CVV</label>
+                                    <input type="text" class="form-control" id="cvv" placeholder="123">
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="cardName" class="form-label">Name on Card</label>
+                                <input type="text" class="form-control" id="cardName" placeholder="John Doe">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="btnConfirmPayment">Confirm Payment</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ticket Confirmation Modal -->
+    <div class="modal fade" id="confirmationModal" tabindex="-1" aria-labelledby="confirmationModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header ticket-modal">
+                    <h5 class="modal-title" id="confirmationModalLabel">Booking Confirmed!</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <div class="mb-4">
+                        <i class="fas fa-check-circle text-success" style="font-size: 5rem;"></i>
+                    </div>
+                    <h4>Thank You for Your Purchase!</h4>
+                    <p>Your booking has been confirmed and your tickets have been sent to your email.</p>
+                    <div class="ticket-info my-4">
+                        <h5>Booking Details</h5>
+                        <p><strong>Booking ID:</strong> <span id="confirmationId">CIN12345678</span></p>
+                        <p><strong>Movie:</strong> <span id="confirmationMovie">Movie Title</span></p>
+                        <p><strong>Date & Time:</strong> <span id="confirmationDateTime">March 24, 2025, 7:30 PM</span></p>
+                        <p><strong>Seats:</strong> <span id="confirmationSeats">A1, A2</span></p>
+                    </div>
+                    <div class="d-flex justify-content-center">
+                        <div class="qr-code bg-light p-3 rounded">
+                            <img src="/api/placeholder/150/150" alt="QR Code">
+                            <p class="mt-2 mb-0 small">Scan this QR code at the cinema</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" id="btnDownloadTicket">Download Ticket</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="loginModalLabel">Login to Your Account</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <ul class="nav nav-tabs mb-4" id="loginTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="login-tab" data-bs-toggle="tab" data-bs-target="#login-content" type="button" role="tab" aria-controls="login-content" aria-selected="true">Login</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="register-tab" data-bs-toggle="tab" data-bs-target="#register-content" type="button" role="tab" aria-controls="register-content" aria-selected="false">Register</button>
+                        </li>
+                    </ul>
+                    <div class="tab-content" id="loginTabsContent">
+                        <div class="tab-pane fade show active" id="login-content" role="tabpanel" aria-labelledby="login-tab">
+                            <form id="loginForm">
+                                <div class="mb-3">
+                                    <label for="loginEmail" class="form-label">Email address</label>
+                                    <input type="email" class="form-control" id="loginEmail" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="loginPassword" class="form-label">Password</label>
+                                    <input type="password" class="form-control" id="loginPassword" required>
+                                </div>
+                                <div class="mb-3 form-check">
+                                    <input type="checkbox" class="form-check-input" id="rememberMe">
+                                    <label class="form-check-label" for="rememberMe">Remember me</label>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100">Login</button>
+                                <div class="text-center mt-3">
+                                    <a href="#" class="text-decoration-none">Forgot Password?</a>
+                                </div>
+                            </form>
+                            <div class="text-center mt-4">
+                                <p>Or login with</p>
+                                <div class="d-flex justify-content-center">
+                                    <button class="btn btn-outline-secondary mx-1"><i class="fab fa-google"></i></button>
+                                    <button class="btn btn-outline-secondary mx-1"><i class="fab fa-facebook-f"></i></button>
+                                    <button class="btn btn-outline-secondary mx-1"><i class="fab fa-twitter"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="register-content" role="tabpanel" aria-labelledby="register-tab">
+                            <form id="registerForm">
+                                <div class="mb-3">
+                                    <label for="registerName" class="form-label">Full Name</label>
+                                    <input type="text" class="form-control" id="registerName" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="registerEmail" class="form-label">Email address</label>
+                                    <input type="email" class="form-control" id="registerEmail" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="registerPassword" class="form-label">Password</label>
+                                    <input type="password" class="form-control" id="registerPassword" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="confirmPassword" class="form-label">Confirm Password</label>
+                                    <input type="password" class="form-control" id="confirmPassword" required>
+                                </div>
+                                <div class="mb-3 form-check">
+                                    <input type="checkbox" class="form-check-input" id="termsAgreement" required>
+                                    <label class="form-check-label" for="termsAgreement">I agree to the Terms and Conditions</label>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100">Register</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Offers Modal -->
+    <div class="modal fade" id="offersModal" tabindex="-1" aria-labelledby="offersModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="offersModalLabel">Special Offers</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h4 class="card-title">Student Discount</h4>
+                                    <p class="card-text">Show your valid student ID and get 25% off on all movie tickets from Monday to Thursday.</p>
+                                    <p><strong>Code:</strong> STUDENT25</p>
+                                </div>
+                                <div class="card-footer bg-transparent">
+                                    <button class="btn btn-primary w-100">Claim Offer</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h4 class="card-title">Weekend Family Pack</h4>
+                                    <p class="card-text">Buy 3 tickets and get 1 free on weekends. Also includes a 15% discount on food and beverages.</p>
+                                    <p><strong>Code:</strong> FAMILY15</p>
+                                </div>
+                                <div class="card-footer bg-transparent">
+                                    <button class="btn btn-primary w-100">Claim Offer</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h4 class="card-title">Tuesday Special</h4>
+                                    <p class="card-text">All tickets at $7.99 on Tuesdays. Limited seats available, book early!</p>
+                                    <p><strong>Code:</strong> TUESDAY7</p>
+                                </div>
+                                <div class="card-footer bg-transparent">
+                                    <button class="btn btn-primary w-100">Claim Offer</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h4 class="card-title">First-Time User</h4>
+                                    <p class="card-text">Register on our app and get your first movie ticket at 50% off. Valid for new users only.</p>
+                                    <p><strong>Code:</strong> WELCOME50</p>
+                                </div>
+                                <div class="card-footer bg-transparent">
+                                    <button class="btn btn-primary w-100">Claim Offer</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap & jQuery JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script>
+        // Sample movie data
+    // TMDB API Configuration
+const TMDB_API_KEY = '52f6182037b25994d1c59e6780764026'; // Replace with your actual TMDB API key
+const TMDB_BASE_URL = 'https://api.themoviedb.org/3';
+const TMDB_IMAGE_BASE_URL = 'https://image.tmdb.org/t/p/w300';
+
+// Store all fetched movies
+let allMovies = [];
+let currentIndex = 0;
+const moviesPerPage = 4;
+
+// Fetch now playing movies from TMDB
+async function fetchMoviesFromTMDB() {
+    try {
+        const response = await fetch(`${TMDB_BASE_URL}/movie/now_playing?api_key=${TMDB_API_KEY}&language=en-US&page=1`);
+        const data = await response.json();
+        
+        if (data.results && data.results.length > 0) {
+            // Transform TMDB data to match our movie object structure
+            allMovies = data.results.map((movie, index) => ({
+                id: movie.id,
+                title: movie.title,
+                poster: movie.poster_path ? `${TMDB_IMAGE_BASE_URL}${movie.poster_path}` : "/api/placeholder/300/450",
+                rating: movie.adult ? "R" : "PG-13", // Simplified rating logic
+                duration: "120 min", // TMDB doesn't provide duration in this endpoint
+                releaseDate: new Date(movie.release_date).getFullYear().toString(),
+                genres: ["Drama"], // We would need additional API calls to get genres
+                description: movie.overview,
+                director: "Director information not available", // Would need credits API call
+                cast: "Cast information not available", // Would need credits API call
+                showtimes: ["10:00 AM", "1:30 PM", "5:00 PM", "8:30 PM"]
+            }));
+            
+            // Initial display of first 4 movies
+            displayCurrentMovies();
+            
+            // Set up rotation timer
+            setUpMovieRotation();
+        }
+    } catch (error) {
+        console.error('Error fetching movies from TMDB:', error);
+        // Fallback to sample data if API fails
+        populateWithSampleData();
+    }
+}
+
+// Display current set of movies
+function displayCurrentMovies() {
+    const movieGrid = document.getElementById('movieGrid');
+    movieGrid.innerHTML = ''; // Clear current movies
+    
+    // Calculate end index for current page
+    const endIndex = Math.min(currentIndex + moviesPerPage, allMovies.length);
+    
+    // Get current slice of movies to display
+    const currentMovies = allMovies.slice(currentIndex, endIndex);
+    
+    // If we don't have enough movies to display, wrap around to the beginning
+    if (currentMovies.length < moviesPerPage && allMovies.length >= moviesPerPage) {
+        const remainingCount = moviesPerPage - currentMovies.length;
+        currentMovies.push(...allMovies.slice(0, remainingCount));
+    }
+    
+    // Display the current movies
+    currentMovies.forEach(movie => {
+        const genreBadges = movie.genres.map(genre => `<span class="genre-badge">${genre}</span>`).join(' ');
+        
+        movieGrid.innerHTML += `
+            <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                <div class="movie-card" data-movie-id="${movie.id}">
+                    <div class="movie-poster">
+                        <img src="${movie.poster}" alt="${movie.title}" class="img-fluid">
+                        <div class="movie-overlay">
+                            <button class="btn btn-primary btn-book" data-movie-id="${movie.id}">Book Now</button>
+                        </div>
+                    </div>
+                    <div class="movie-info">
+                        <h5 class="movie-title">${movie.title}</h5>
+                        <div class="movie-meta">
+                            <span class="badge bg-primary">${movie.rating}</span>
+                            <span class="movie-duration"><i class="far fa-clock"></i> ${movie.duration}</span>
+                        </div>
+                        <div class="movie-genres">
+                            ${genreBadges}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+    });
+    
+    // Update the navigation indicators if you want to show them
+    updateNavigationIndicators();
+}
+
+// Set up movie rotation timer
+function setUpMovieRotation() {
+    setInterval(() => {
+        // Increment current index and handle wrapping
+        currentIndex = (currentIndex + moviesPerPage) % allMovies.length;
+        
+        // Animate the transition
+        const movieGrid = document.getElementById('movieGrid');
+        movieGrid.classList.add('fade-out');
+        
+        setTimeout(() => {
+            displayCurrentMovies();
+            movieGrid.classList.remove('fade-out');
+            movieGrid.classList.add('fade-in');
+            
+            setTimeout(() => {
+                movieGrid.classList.remove('fade-in');
+            }, 500);
+        }, 500);
+        
+    }, 20000); // Rotate every 5 seconds
+}
+
+// Update navigation indicators if you have them
+function updateNavigationIndicators() {
+    // This is optional - you can add dots or other indicators to show which set of movies is being displayed
+    const totalPages = Math.ceil(allMovies.length / moviesPerPage);
+    const currentPage = Math.floor(currentIndex / moviesPerPage) + 1;
+    
+    // Update indicators if you have them
+    // Example: document.getElementById('currentPage').textContent = `${currentPage}/${totalPages}`;
+}
+
+// Fallback to sample data if API fails
+
+// Add CSS for smooth transitions
+function addTransitionStyles() {
+    const style = document.createElement('style');
+    style.innerHTML = `
+        #movieGrid {
+            transition: opacity 0.5s ease;
+        }
+        
+        #movieGrid.fade-out {
+            opacity: 0;
+        }
+        
+        #movieGrid.fade-in {
+            opacity: 1;
+        }
+    `;
+    document.head.appendChild(style);
+}
+
+// Initialize everything when DOM is loaded
+document.addEventListener('DOMContentLoaded', function() {
+    addTransitionStyles();
+    fetchMoviesFromTMDB();
+    
+    // Keep other initializations from your original code
+    populateComingSoonMovies();
+    initCarousel();
+    initSeatSelection();
+    initPaymentModal();
+    initConfirmationModal();
+    initEventListeners();
+});
+
+// Update openMovieModal function to work with dynamic movie data
+function openMovieModal(movieId) {
+    const movie = allMovies.find(m => m.id === movieId);
+    if (!movie) return;
+    
+    // Populate movie details in modal
+    document.getElementById('modalMovieTitle').textContent = movie.title;
+    document.getElementById('modalMoviePoster').src = movie.poster;
+    document.getElementById('modalMovieRating').textContent = movie.rating;
+    document.getElementById('modalMovieDuration').textContent = movie.duration;
+    document.getElementById('modalMovieReleaseDate').textContent = movie.releaseDate;
+    document.getElementById('modalMovieDescription').textContent = movie.description;
+    document.getElementById('modalMovieDirector').textContent = movie.director;
+    document.getElementById('modalMovieCast').textContent = movie.cast;
+    
+    // Populate genres
+    const genresContainer = document.getElementById('modalMovieGenres');
+    genresContainer.innerHTML = movie.genres.map(genre => `<span class="genre-badge">${genre}</span>`).join(' ');
+    
+    // Populate showtimes
+    const showtimesContainer = document.getElementById('modalShowtimes');
+    showtimesContainer.innerHTML = movie.showtimes.map(time => 
+        `<button class="btn btn-outline-primary m-1 btn-showtime">${time}</button>`
+    ).join('');
+    
+    // Show the modal
+    const movieModal = new bootstrap.Modal(document.getElementById('movieDetailsModal'));
+    movieModal.show();
+}
+
+// Main script to handle genre selection and redirection
+document.addEventListener('DOMContentLoaded', function() {
+    // Add click event listeners to all category cards
+    const categoryCards = document.querySelectorAll('.category-card');
+    
+    categoryCards.forEach(card => {
+        card.addEventListener('click', function() {
+            // Get the selected genre from the data attribute
+            const selectedGenre = this.getAttribute('data-category');
+            
+            // Get the genre name for display
+            const genreName = this.querySelector('h3').textContent;
+            
+            // Store selected genre information in localStorage
+            localStorage.setItem('selectedGenre', selectedGenre);
+            localStorage.setItem('genreName', genreName);
+            
+            // Redirect to the movie details page
+            window.location.href = 'index.html';
+        });
+    });
+});
+    </script>
+</body>
+</html>
